@@ -1,0 +1,33 @@
+<div class="bg-white shadow overflow-hidden sm:rounded-lg">
+  <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+    <div>
+      <h3 class="text-lg leading-6 font-medium text-gray-900"><%= @menu.name %></h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Menu Details</p>
+    </div>
+    <div class="flex space-x-3">
+        <%= link_to "Edit", edit_admin_menu_path(@menu), class: "text-indigo-600 hover:text-indigo-900" %>
+        <%= button_to "Destroy", admin_menu_path(@menu), method: :delete, class: "text-red-600 hover:text-red-900 bg-transparent border-0 cursor-pointer" %>
+    </div>
+  </div>
+  <div class="border-t border-gray-200">
+    <dl>
+       <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Categories</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <ul class="border border-gray-200 rounded-md divide-y divide-gray-200">
+                <% @menu.menu_categories.each do |category| %>
+                    <li class="pl-3 pr-4 py-3 flex items-center justify-between text-sm">
+                        <div class="w-0 flex-1 flex items-center">
+                            <span class="ml-2 flex-1 w-0 truncate"><%= category.name %></span>
+                        </div>
+                    </li>
+                <% end %>
+            </ul>
+             <div class="mt-4">
+                 <%= link_to "Manage Categories", admin_menu_categories_path, class: "text-sm text-green-600 hover:text-green-900 font-medium" %>
+             </div>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>

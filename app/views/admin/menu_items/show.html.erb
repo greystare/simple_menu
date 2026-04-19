@@ -1,0 +1,55 @@
+<div class="bg-white shadow overflow-hidden sm:rounded-lg">
+  <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+    <div>
+      <h3 class="text-lg leading-6 font-medium text-gray-900"><%= @menu_item.name %></h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500"><%= @menu_item.menu_category&.name %></p>
+    </div>
+    <div class="flex space-x-3">
+        <%= link_to "Edit", edit_admin_menu_item_path(@menu_item), class: "text-indigo-600 hover:text-indigo-900" %>
+        <%= button_to "Destroy", admin_menu_item_path(@menu_item), method: :delete, class: "text-red-600 hover:text-red-900 bg-transparent border-0 cursor-pointer" %>
+    </div>
+  </div>
+  <div class="border-t border-gray-200">
+    <dl>
+       <% if @menu_item.image.attached? %>
+       <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Image</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <%= image_tag @menu_item.image, class: "h-48 w-full object-cover rounded-lg" %>
+        </dd>
+      </div>
+       <% end %>
+       <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Description</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @menu_item.description %></dd>
+      </div>
+      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Price</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= number_to_currency(@menu_item.price) %></dd>
+      </div>
+       <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+        <dt class="text-sm font-medium text-gray-500">Nutrition</dt>
+        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <div class="grid grid-cols-4 gap-4">
+                <div class="text-center">
+                    <span class="block font-bold"><%= @menu_item.calories %></span>
+                    <span class="text-xs text-gray-500">kcal</span>
+                </div>
+                <div class="text-center">
+                    <span class="block font-bold"><%= @menu_item.protein %>g</span>
+                    <span class="text-xs text-gray-500">Protein</span>
+                </div>
+                <div class="text-center">
+                    <span class="block font-bold"><%= @menu_item.carbohydrates %>g</span>
+                    <span class="text-xs text-gray-500">Carbs</span>
+                </div>
+                <div class="text-center">
+                    <span class="block font-bold"><%= @menu_item.fat %>g</span>
+                    <span class="text-xs text-gray-500">Fat</span>
+                </div>
+            </div>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>

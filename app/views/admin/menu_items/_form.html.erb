@@ -1,0 +1,92 @@
+<%= form_with(model: [:admin, menu_item], class: "space-y-6", multipart: true) do |form| %>
+  <% if menu_item.errors.any? %>
+    <div class="bg-red-50 p-4 rounded-md">
+      <h2 class="text-red-800 text-sm font-medium"><%= pluralize(menu_item.errors.count, "error") %> prohibited this item from being saved:</h2>
+      <ul class="list-disc list-inside text-red-700 text-sm mt-2">
+        <% menu_item.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+    <div class="sm:col-span-3">
+        <%= form.label :menu_category_id, "Category", class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1">
+            <%= form.collection_select :menu_category_id, MenuCategory.all, :id, :name, {}, { class: "shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" } %>
+        </div>
+    </div>
+
+    <div class="sm:col-span-3">
+        <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1">
+            <%= form.text_field :name, class: "shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+        </div>
+    </div>
+    
+    <div class="sm:col-span-6">
+        <%= form.label :description, class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1">
+            <%= form.text_area :description, rows: 3, class: "shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+        </div>
+    </div>
+
+    <div class="sm:col-span-2">
+        <%= form.label :price, class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1 relative rounded-md shadow-sm">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <span class="text-gray-500 sm:text-sm">$</span>
+            </div>
+            <%= form.text_field :price, class: "focus:ring-green-500 focus:border-green-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md", placeholder: "0.00" %>
+        </div>
+    </div>
+
+    <div class="sm:col-span-4">
+        <%= form.label :image, class: "block text-sm font-medium text-gray-700" %>
+        <div class="mt-1 flex items-center">
+            <%= form.file_field :image, class: "focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+        </div>
+    </div>
+
+    <!-- Nutritional Logic -->
+    <div class="sm:col-span-6 border-t border-gray-200 pt-4 mt-4">
+        <h3 class="text-lg leading-6 font-medium text-gray-900">Nutrition</h3>
+        <div class="mt-4 grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4">
+            <div>
+                <%= form.label :calories, class: "block text-sm font-medium text-gray-700" %>
+                <%= form.number_field :calories, class: "mt-1 shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+            </div>
+             <div>
+                <%= form.label :protein, "Protein (g)", class: "block text-sm font-medium text-gray-700" %>
+                <%= form.number_field :protein, class: "mt-1 shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+            </div>
+             <div>
+                <%= form.label :carbohydrates, "Carbs (g)", class: "block text-sm font-medium text-gray-700" %>
+                <%= form.number_field :carbohydrates, class: "mt-1 shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+            </div>
+             <div>
+                <%= form.label :fat, "Fat (g)", class: "block text-sm font-medium text-gray-700" %>
+                <%= form.number_field :fat, class: "mt-1 shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+            </div>
+        </div>
+    </div>
+
+    <div class="sm:col-span-6 border-t border-gray-200 pt-4 mt-4">
+        <div class="flex items-start">
+            <div class="flex items-center h-5">
+            <%= form.check_box :is_available, class: "focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded" %>
+            </div>
+            <div class="ml-3 text-sm">
+            <%= form.label :is_available, "Available for ordering", class: "font-medium text-gray-700" %>
+            <p class="text-gray-500">Uncheck to hide this item from the public menu.</p>
+            </div>
+        </div>
+    </div>
+
+  </div>
+
+  <div>
+    <%= form.submit class: "inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" %>
+  </div>
+<% end %>

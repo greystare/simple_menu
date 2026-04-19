@@ -1,0 +1,40 @@
+Menu
+    - name (string) # Main menu, dessert menu, drinks menu
+
+MenuCategory
+    - name (string) # Appetizers, Mains, Desserts, Drinks
+    - menu_id (int)
+
+MenuItem
+    - name (string) 
+    - menu_category_id (int)
+    - description (string)
+    - price (decimal)
+    - image (string)
+    - calories (int)
+    - protein (int)
+    - carbohydrates (int)
+    - fat (int)
+    - is_available (bool)
+
+MenuItemDietaryRestriction
+    - id
+    - menu_item_id
+    - dietary_restriction_id 
+
+DietaryRestriction
+    - id
+    - name
+    - logo
+
+MenuItemIngredient
+    - id
+    - menu_item_id
+    - ingredient_id
+
+Ingredient
+    - id
+    - name
+    - description
+    - category
+    
