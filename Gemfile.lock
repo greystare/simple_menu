@@ -220,7 +220,7 @@ GEM
       date
       stringio
     public_suffix (7.0.2)
-    puma (7.1.0)
+    puma (8.0.0)
       nio4r (~> 2.0)
     raabro (1.4.0)
     racc (1.8.1)
@@ -419,7 +419,6 @@ DEPENDENCIES
   tailwindcss-rails (~> 4.4)
   thruster
   turbo-rails
-  tzinfo-data
   web-console
 
 BUNDLED WITH
