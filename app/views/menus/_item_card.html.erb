@@ -1,0 +1,23 @@
+<%= link_to menu_item_path(item), class: "bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container flex gap-4 h-40 hover:shadow-md hover:border-primary-container transition-all", data: { turbo_frame: "modal", turbo_action: "advance" } do %>
+  <div class="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-surface-container flex items-center justify-center">
+    <% if item.image.attached? %>
+      <%= image_tag item.image, class: "w-full h-full object-cover" %>
+    <% else %>
+      <span class="material-symbols-outlined text-4xl text-outline-variant">restaurant</span>
+    <% end %>
+  </div>
+  <div class="flex flex-col flex-grow py-1 overflow-hidden">
+    <div class="flex justify-between items-start mb-1">
+      <h3 class="font-title-md text-title-md text-on-surface truncate pr-2"><%= item.name %></h3>
+      <span class="text-primary font-bold text-sm shrink-0"><%= number_to_currency(item.price) %></span>
+    </div>
+    <p class="font-caption-xs text-caption-xs text-on-surface-variant line-clamp-3 mb-auto">
+      <%= item.description %>
+    </p>
+    <div class="flex flex-wrap gap-2 mt-2 overflow-hidden">
+      <% item.dietary_restrictions.each do |dr| %>
+        <span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-tag-uppercase text-tag-uppercase whitespace-nowrap"><%= dr.name.first(2).upcase %></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

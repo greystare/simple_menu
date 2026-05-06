@@ -1,6 +1,5 @@
 Rails.application.routes.draw do
   get "menus/index"
-  get "menus/show"
   namespace :admin do
     resources :menus
     resources :menu_categories
@@ -10,7 +9,8 @@ Rails.application.routes.draw do
 
     root to: "menus#index"
   end
-  resources :menus, only: [ :index, :show ]
+  resources :menus, only: [ :index ]
+  resources :menu_items, only: [ :show ]
   root "menus#index"
 
 

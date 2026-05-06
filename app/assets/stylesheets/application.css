@@ -9,3 +9,92 @@
  * Consider organizing styles into separate files for maintainability.
  */
 @import "tailwindcss";
+
+@theme {
+  --color-outline-variant: #bbcbba;
+  --color-primary-container: #39e079;
+  --color-on-secondary: #ffffff;
+  --color-secondary: #55624f;
+  --color-on-surface: #151d16;
+  --color-primary-fixed: #62ff95;
+  --color-surface-container-highest: #dce5d9;
+  --color-on-primary-container: #005e2c;
+  --color-surface-dim: #d3ddd1;
+  --color-on-secondary-fixed: #131e0f;
+  --color-on-secondary-container: #5b6854;
+  --color-on-surface-variant: #3c4a3d;
+  --color-tertiary-container: #ffb47e;
+  --color-primary-fixed-dim: #3ce27b;
+  --color-tertiary-fixed-dim: #ffb783;
+  --color-tertiary-fixed: #ffdcc5;
+  --color-surface-variant: #dce5d9;
+  --color-on-primary: #ffffff;
+  --color-inverse-primary: #3ce27b;
+  --color-primary: #006d34;
+  --color-on-primary-fixed-variant: #005225;
+  --color-on-tertiary-container: #794417;
+  --color-on-secondary-fixed-variant: #3e4a38;
+  --color-surface-container-low: #edf6ea;
+  --color-tertiary: #895023;
+  --color-on-tertiary-fixed: #301400;
+  --color-secondary-container: #d9e7ce;
+  --color-secondary-fixed-dim: #bdcbb3;
+  --color-surface: #f3fcf0;
+  --color-inverse-surface: #2a322b;
+  --color-on-error-container: #93000a;
+  --color-outline: #6c7b6c;
+  --color-surface-container: #e7f0e4;
+  --color-surface-container-high: #e2ebdf;
+  --color-inverse-on-surface: #eaf3e7;
+  --color-surface-tint: #006d34;
+  --color-surface-container-lowest: #ffffff;
+  --color-background: #f3fcf0;
+  --color-error-container: #ffdad6;
+  --color-on-primary-fixed: #00210b;
+  --color-error: #ba1a1a;
+  --color-surface-bright: #f3fcf0;
+  --color-on-background: #151d16;
+  --color-on-tertiary-fixed-variant: #6c3a0d;
+  --color-secondary-fixed: #d9e7ce;
+  --color-on-tertiary: #ffffff;
+  --color-on-error: #ffffff;
+
+  --spacing-item-gap: 0.75rem;
+  --spacing-edge-margin: 1rem;
+  --spacing-touch-target: 3rem;
+  --spacing-section-gap: 1.5rem;
+  --spacing-container-max: 430px;
+
+  --font-caption-xs: Plus Jakarta Sans;
+  --font-body-base: Plus Jakarta Sans;
+  --font-body-sm: Plus Jakarta Sans;
+  --font-title-md: Plus Jakarta Sans;
+  --font-tag-uppercase: Plus Jakarta Sans;
+  --font-display-bold: Plus Jakarta Sans;
+
+  --text-caption-xs: 0.75rem;
+  --text-caption-xs--line-height: 1.4;
+  --text-caption-xs--font-weight: 400;
+
+  --text-body-base: 1rem;
+  --text-body-base--line-height: 1.5;
+  --text-body-base--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.4;
+  --text-body-sm--font-weight: 600;
+
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.2;
+  --text-title-md--font-weight: 700;
+
+  --text-tag-uppercase: 10px;
+  --text-tag-uppercase--line-height: 1;
+  --text-tag-uppercase--letter-spacing: 0.05em;
+  --text-tag-uppercase--font-weight: 700;
+
+  --text-display-bold: 1.25rem;
+  --text-display-bold--line-height: 1.2;
+  --text-display-bold--letter-spacing: -0.015em;
+  --text-display-bold--font-weight: 700;
+}

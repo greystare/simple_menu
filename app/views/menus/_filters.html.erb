@@ -1,0 +1,30 @@
+<!-- Search and Filters Section -->
+<section class="mb-section-gap md:mb-8 sticky top-16 z-40 bg-background/95 backdrop-blur py-4">
+  <%= form_with url: menus_path, method: :get, data: { turbo_action: "advance" } do |form| %>
+    <div class="flex flex-col gap-4">
+      <!-- Search Bar & Filters Button Row -->
+      <div class="flex w-full gap-3 items-center">
+        <!-- Search Bar -->
+        <div class="relative flex-grow">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+          <%= form.text_field :query, value: params[:query], class: "w-full pl-12 pr-4 py-3 rounded-xl border-none shadow-sm bg-surface-container-lowest text-on-surface font-body-base text-body-base focus:ring-2 focus:ring-primary-container outline-none", placeholder: "Search menu..." %>
+        </div>
+        
+        <!-- Filters Button -->
+        <button type="button" class="flex-shrink-0 px-4 h-[48px] rounded-xl bg-surface text-primary border border-primary font-body-sm text-body-sm flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
+          <span class="hidden sm:block">Filters</span>
+        </button>
+      </div>
+      
+      <!-- Filter Pills Container -->
+      <div class="flex items-center gap-2 overflow-x-auto w-full no-scrollbar pb-2">
+        <%= link_to "All Items", menus_path, class: "flex-shrink-0 px-4 h-10 rounded-full font-body-sm text-body-sm flex items-center justify-center transition-colors #{params[:category].blank? ? 'bg-primary-container text-on-primary-container shadow-sm' : 'bg-surface-container-lowest text-on-surface border border-surface-container-highest hover:bg-surface-container-low'}" %>
+        
+        <% @categories.each do |category| %>
+          <%= link_to category.name, menus_path(category: category.id), class: "flex-shrink-0 px-4 h-10 rounded-full font-body-sm text-body-sm flex items-center justify-center transition-colors #{params[:category].to_i == category.id ? 'bg-primary-container text-on-primary-container shadow-sm' : 'bg-surface-container-lowest text-on-surface border border-surface-container-highest hover:bg-surface-container-low'}" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</section>

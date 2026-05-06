@@ -1,0 +1,101 @@
+<% content_for :title, "#{@menu_item.name} - Verdant Kitchen" %>
+
+<%= turbo_frame_tag "modal" do %>
+  <!-- Modal Overlay -->
+  <div class="fixed inset-0 z-[100] bg-surface md:bg-black/60 md:backdrop-blur-sm flex items-center justify-center md:p-8" data-controller="modal" data-action="click->modal#closeBackground keyup@window->modal#closeWithKeyboard">
+    
+    <!-- Modal Container -->
+    <div class="bg-background w-full h-full md:h-[85vh] md:w-full md:max-w-5xl md:rounded-3xl overflow-y-auto md:overflow-hidden flex flex-col md:flex-row shadow-2xl relative">
+      
+      <!-- Desktop Close Button (Integrated Top Right) -->
+      <button type="button" class="hidden md:flex absolute top-6 right-6 z-50 w-10 h-10 items-center justify-center rounded-full hover:bg-black/5 transition-colors text-on-surface-variant cursor-pointer focus:outline-none" data-action="modal#close">
+        <span class="material-symbols-outlined text-[24px]" data-icon="close">close</span>
+      </button>
+
+      <!-- Mobile Header (Visible only on mobile) -->
+      <header class="md:hidden sticky top-0 left-0 w-full flex justify-between items-center px-4 h-16 bg-[#F6F8F7]/80 backdrop-blur-md z-50 border-b border-[#F1F5F9] shadow-sm text-primary-container font-body-base font-semibold tracking-tight">
+        <button type="button" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-on-surface cursor-pointer focus:outline-none" data-action="modal#close">
+          <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+        </button>
+        <span class="text-xl font-bold text-[#111C0D] tracking-tight truncate"><%= @menu_item.name %></span>
+        <div class="w-10"></div> <!-- Spacer for centering title -->
+      </header>
+
+      <!-- Image Section -->
+      <section class="w-full md:w-1/2 relative h-72 md:h-full flex-shrink-0">
+        <div class="absolute inset-0 bg-surface-container-highest flex items-center justify-center">
+          <% if @menu_item.image.attached? %>
+            <%= image_tag @menu_item.image, class: "w-full h-full object-cover" %>
+          <% else %>
+            <span class="material-symbols-outlined text-6xl text-outline-variant" data-icon="restaurant">restaurant</span>
+          <% end %>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent md:hidden"></div>
+      </section>
+
+      <!-- Details Section -->
+      <section class="w-full md:w-1/2 p-edge-margin md:p-10 lg:p-12 flex flex-col bg-surface rounded-t-3xl md:rounded-none -mt-6 md:mt-0 relative z-10 md:overflow-y-auto">
+        <!-- Tags & Price Header -->
+        <div class="flex justify-between items-start mb-4 md:mt-8">
+          <div class="flex flex-wrap gap-2">
+            <% @menu_item.dietary_restrictions.each do |dr| %>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-tag-uppercase text-tag-uppercase"><%= dr.name %></span>
+            <% end %>
+          </div>
+          <span class="font-display-bold text-display-bold text-on-surface"><%= number_to_currency(@menu_item.price) %></span>
+        </div>
+
+        <!-- Title & Description -->
+        <h1 class="font-display-bold text-display-bold text-on-surface mb-3"><%= @menu_item.name %></h1>
+        <p class="font-body-base text-body-base text-on-surface-variant mb-section-gap">
+          <%= @menu_item.description %>
+        </p>
+
+        <!-- Nutritional Info Bento Grid -->
+        <% if @menu_item.calories.present? %>
+          <div class="grid grid-cols-4 gap-3 mb-section-gap">
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+              <span class="font-title-md text-title-md text-primary"><%= @menu_item.calories %></span>
+              <span class="font-caption-xs text-caption-xs text-on-surface-variant">Calories</span>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+              <span class="font-title-md text-title-md text-on-surface"><%= @menu_item.protein %>g</span>
+              <span class="font-caption-xs text-caption-xs text-on-surface-variant">Protein</span>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+              <span class="font-title-md text-title-md text-on-surface"><%= @menu_item.carbohydrates %>g</span>
+              <span class="font-caption-xs text-caption-xs text-on-surface-variant">Carbs</span>
+            </div>
+            <div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+              <span class="font-title-md text-title-md text-on-surface"><%= @menu_item.fat %>g</span>
+              <span class="font-caption-xs text-caption-xs text-on-surface-variant">Fat</span>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Ingredients List -->
+        <% if @menu_item.ingredients.any? %>
+          <div class="mb-section-gap">
+            <h3 class="font-body-sm text-body-sm text-on-surface mb-3 uppercase tracking-wider">Key Ingredients</h3>
+            <ul class="space-y-2">
+              <% @menu_item.ingredients.each do |ingredient| %>
+                <li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+                  <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" data-icon="check_circle">check_circle</span>
+                  <%= ingredient.name %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Mobile Back Action -->
+        <div class="mt-auto pt-section-gap pb-8 md:hidden">
+          <button type="button" class="inline-flex items-center gap-2 font-body-sm text-body-sm text-primary hover:text-primary-container transition-colors py-2 px-4 rounded-full border border-primary/20 bg-primary/5 w-fit cursor-pointer focus:outline-none" data-action="modal#close">
+            <span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+            Back to Menu
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verdant Kitchen - Meal Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bbcbba",
+                        "primary-container": "#39e079",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#55624f",
+                        "on-surface": "#151d16",
+                        "primary-fixed": "#62ff95",
+                        "surface-container-highest": "#dce5d9",
+                        "on-primary-container": "#005e2c",
+                        "surface-dim": "#d3ddd1",
+                        "on-secondary-fixed": "#131e0f",
+                        "on-secondary-container": "#5b6854",
+                        "on-surface-variant": "#3c4a3d",
+                        "tertiary-container": "#ffb47e",
+                        "primary-fixed-dim": "#3ce27b",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "tertiary-fixed": "#ffdcc5",
+                        "surface-variant": "#dce5d9",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#3ce27b",
+                        "primary": "#006d34",
+                        "on-primary-fixed-variant": "#005225",
+                        "on-tertiary-container": "#794417",
+                        "on-secondary-fixed-variant": "#3e4a38",
+                        "surface-container-low": "#edf6ea",
+                        "tertiary": "#895023",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary-container": "#d9e7ce",
+                        "secondary-fixed-dim": "#bdcbb3",
+                        "surface": "#f3fcf0",
+                        "inverse-surface": "#2a322b",
+                        "on-error-container": "#93000a",
+                        "outline": "#6c7b6c",
+                        "surface-container": "#e7f0e4",
+                        "surface-container-high": "#e2ebdf",
+                        "inverse-on-surface": "#eaf3e7",
+                        "surface-tint": "#006d34",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f3fcf0",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f3fcf0",
+                        "on-background": "#151d16",
+                        "on-tertiary-fixed-variant": "#6c3a0d",
+                        "secondary-fixed": "#d9e7ce",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "item-gap": "0.75rem",
+                        "edge-margin": "1rem",
+                        "touch-target": "3rem",
+                        "section-gap": "1.5rem",
+                        "container-max": "430px"
+                    },
+                    "fontFamily": {
+                        "caption-xs": ["Plus Jakarta Sans"],
+                        "body-base": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "tag-uppercase": ["Plus Jakarta Sans"],
+                        "display-bold": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "caption-xs": ["0.75rem", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-base": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["0.875rem", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "title-md": ["1.125rem", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "tag-uppercase": ["10px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-bold": ["1.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-4 h-16 bg-[#F6F8F7]/80 backdrop-blur-md z-50 border-b border-[#F1F5F9] shadow-sm transition-transform active:scale-95 text-primary-container font-body-base font-semibold tracking-tight">
+<button aria-label="Back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-xl font-bold text-[#111C0D] tracking-tight">Verdant Kitchen</span>
+<button aria-label="Search" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors text-on-surface">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow pt-16 flex flex-col md:flex-row md:max-w-6xl md:mx-auto w-full">
+<!-- Image Section (Full width mobile, left side desktop) -->
+<section class="w-full md:w-1/2 relative h-[353px] md:h-[calc(100vh-4rem)] md:sticky md:top-16">
+<div class="absolute inset-0 bg-surface-container-highest">
+<img alt="A beautifully plated salad bowl" class="w-full h-full object-cover" data-alt="A high-angle, exquisitely lit food photography shot of a fresh, vibrant salad bowl sitting on a clean, light sage green table setting. The bowl contains crisp greens, roasted chickpeas, bright cherry tomatoes, and thinly sliced radishes, all styled with meticulous attention to detail. The lighting is soft, natural, and directional, creating gentle shadows that emphasize the texture and freshness of the ingredients. The overall aesthetic is modern, minimalist, and conscious-dining focused, perfectly matching a bright, premium culinary brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWUl2o04IpuA3QzmVnoVxrW-QBarNc0ilsgmSsUocbPPMCcZ8f--YlUSQ126xFVdHmWkNmObGRcTQpP2k1JPT6LH5rWvBTsy7TFbSCf-56j5xTQ-W9vWhHnxXZqXljGEXzjMktwpYe6swUy-cHBadXw8xxndBMm6_wXOhMWNAp9cJe05E8O2GlHochv9DDVmO9P2Gbw_kuun_JQkPGyYM0lu5nXdCEjAp3sjIsYQIjCBlWGEIvqvx1j7EVA760G-zwcQq3vU-3CS45"/>
+</div>
+<!-- Optional subtle gradient overlay for readability if needed at bottom -->
+<div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/20 to-transparent md:hidden"></div>
+</section>
+<!-- Details Section (Scrollable on mobile, right side desktop) -->
+<section class="w-full md:w-1/2 p-edge-margin md:p-12 lg:p-16 flex flex-col bg-surface rounded-t-3xl md:rounded-none -mt-6 md:mt-0 relative z-10">
+<!-- Tags & Price Header -->
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-tag-uppercase text-tag-uppercase">Vegan</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-tag-uppercase text-tag-uppercase">Gluten Free</span>
+</div>
+<span class="font-display-bold text-display-bold text-on-surface">$16.00</span>
+</div>
+<!-- Title & Description -->
+<h1 class="font-display-bold text-display-bold text-on-surface mb-3">Vitality Harvest Bowl</h1>
+<p class="font-body-base text-body-base text-on-surface-variant mb-section-gap">
+                A nourishing blend of seasonal greens, protein-packed quinoa, and roasted root vegetables. Drizzled with our signature house-made tahini lemon dressing. Designed to restore energy and provide balanced, plant-based nutrition without compromising on flavor.
+            </p>
+<!-- Nutritional Info Bento Grid -->
+<div class="grid grid-cols-4 gap-3 mb-section-gap">
+<div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+<span class="font-title-md text-title-md text-primary">420</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant">Calories</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+<span class="font-title-md text-title-md text-on-surface">14g</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant">Protein</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+<span class="font-title-md text-title-md text-on-surface">45g</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant">Carbs</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-3 flex flex-col items-center justify-center border border-outline-variant/30 shadow-sm">
+<span class="font-title-md text-title-md text-on-surface">22g</span>
+<span class="font-caption-xs text-caption-xs text-on-surface-variant">Fat</span>
+</div>
+</div>
+<!-- Ingredients List -->
+<div class="mb-section-gap">
+<h3 class="font-body-sm text-body-sm text-on-surface mb-3 uppercase tracking-wider">Key Ingredients</h3>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                        Organic Mixed Greens
+                    </li>
+<li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                        Tri-color Quinoa
+                    </li>
+<li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                        Roasted Heirloom Carrots
+                    </li>
+<li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                        Toasted Pumpkin Seeds
+                    </li>
+<li class="flex items-start gap-2 font-body-base text-body-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">check_circle</span>
+                        Lemon Tahini Dressing
+                    </li>
+</ul>
+</div>
+<!-- Back Action -->
+<div class="mt-auto pt-section-gap">
+<a class="inline-flex items-center gap-2 font-body-sm text-body-sm text-primary hover:text-primary-container transition-colors py-2 px-4 rounded-full border border-primary/20 bg-primary/5" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Back to Menu
+                </a>
+</div>
+</section>
+</main>
+<!-- Footer (Visible only on Web) -->
+<footer class="hidden md:flex flex-col items-center py-12 px-8 gap-6 w-full mt-auto bg-[#F6F8F7] border-t border-[#F1F5F9] text-[#111C0D]">
+<div class="text-lg font-black text-[#111C0D]">Verdant Kitchen</div>
+<nav class="flex gap-6 font-['Plus_Jakarta_Sans'] text-sm">
+<a class="text-slate-500 hover:text-[#39E079] transition-colors cursor-pointer" href="#">Our Story</a>
+<a class="text-slate-500 hover:text-[#39E079] transition-colors cursor-pointer" href="#">Nutrition</a>
+<a class="text-slate-500 hover:text-[#39E079] transition-colors cursor-pointer" href="#">Sustainability</a>
+<a class="text-slate-500 hover:text-[#39E079] transition-colors cursor-pointer" href="#">Privacy</a>
+</nav>
+<div class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500">© 2024 Verdant Kitchen. Conscious Dining.</div>
+</footer>
+</body></html>

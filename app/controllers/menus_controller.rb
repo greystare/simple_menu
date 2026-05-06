@@ -24,7 +24,4 @@ class MenusController < ApplicationController
     @grouped_items = @items.group_by(&:menu_category)
   end
 
-  def show
-    @menu_item = MenuItem.find(params[:id])
-  end
 end
