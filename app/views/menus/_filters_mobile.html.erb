@@ -1,0 +1,105 @@
+<!-- Mobile Filter Overlay -->
+<div class="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm flex flex-col justify-end pointer-events-none opacity-0 transition-all duration-300 hidden" data-mobile-filter-target="overlay">
+  <div class="bg-white rounded-t-3xl p-6 w-full max-h-[85vh] overflow-y-auto pointer-events-auto shadow-2xl translate-y-full transition-transform duration-300" data-mobile-filter-target="container">
+    <div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-6"></div>
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="font-display-bold text-display-bold text-2xl text-on-surface">Filters</h2>
+      <button type="button" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer" data-action="click->mobile-filter#close">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    
+    <%= form_with url: menus_path, method: :get, data: { turbo_action: "advance" } do |form| %>
+      <div class="flex flex-col gap-8 pb-10">
+        <!-- Sort By -->
+        <section>
+          <h3 class="font-title-md text-title-md mb-4 text-on-surface">Sort By</h3>
+          <div class="space-y-3">
+            <label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant cursor-pointer has-[:checked]:border-primary transition-colors group">
+              <span class="font-body-sm text-on-surface">Most Popular</span>
+              <input type="radio" name="sort" value="popular" class="hidden" <%= "checked" if params[:sort].blank? || params[:sort] == "popular" %>>
+              <div class="relative w-6 h-6">
+                <span class="material-symbols-outlined text-outline absolute inset-0 transition-opacity group-has-[:checked]:opacity-0">radio_button_unchecked</span>
+                <span class="material-symbols-outlined text-primary absolute inset-0 opacity-0 transition-opacity group-has-[:checked]:opacity-100" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+              </div>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant cursor-pointer has-[:checked]:border-primary transition-colors group">
+              <span class="font-body-sm text-on-surface">Newest First</span>
+              <input type="radio" name="sort" value="newest" class="hidden" <%= "checked" if params[:sort] == "newest" %>>
+              <div class="relative w-6 h-6">
+                <span class="material-symbols-outlined text-outline absolute inset-0 transition-opacity group-has-[:checked]:opacity-0">radio_button_unchecked</span>
+                <span class="material-symbols-outlined text-primary absolute inset-0 opacity-0 transition-opacity group-has-[:checked]:opacity-100" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+              </div>
+            </label>
+            <label class="flex items-center justify-between p-4 rounded-xl border border-outline-variant cursor-pointer has-[:checked]:border-primary transition-colors group">
+              <span class="font-body-sm text-on-surface">Preparation Time</span>
+              <input type="radio" name="sort" value="prep_time" class="hidden" <%= "checked" if params[:sort] == "prep_time" %>>
+              <div class="relative w-6 h-6">
+                <span class="material-symbols-outlined text-outline absolute inset-0 transition-opacity group-has-[:checked]:opacity-0">radio_button_unchecked</span>
+                <span class="material-symbols-outlined text-primary absolute inset-0 opacity-0 transition-opacity group-has-[:checked]:opacity-100" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Dietary Preferences -->
+        <section>
+          <h3 class="font-title-md text-title-md mb-4 text-on-surface">Dietary</h3>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer">
+              <input type="checkbox" name="dietary[]" value="vegan" class="peer hidden" <%= "checked" if params[:dietary]&.include?("vegan") %>>
+              <div class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm hover:bg-surface-container transition-colors peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary peer-checked:hover:bg-primary">Vegan</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="dietary[]" value="gluten_free" class="peer hidden" <%= "checked" if params[:dietary]&.include?("gluten_free") %>>
+              <div class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm hover:bg-surface-container transition-colors peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary peer-checked:hover:bg-primary">Gluten-Free</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="dietary[]" value="nut_free" class="peer hidden" <%= "checked" if params[:dietary]&.include?("nut_free") %>>
+              <div class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm hover:bg-surface-container transition-colors peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary peer-checked:hover:bg-primary">Nut-Free</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="dietary[]" value="organic" class="peer hidden" <%= "checked" if params[:dietary]&.include?("organic") %>>
+              <div class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm hover:bg-surface-container transition-colors peer-checked:bg-primary peer-checked:text-white peer-checked:border-primary peer-checked:hover:bg-primary">Organic</div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Price Range -->
+        <section data-controller="dual-slider">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-title-md text-title-md text-on-surface">Price Range</h3>
+            <span class="text-primary font-body-sm" data-dual-slider-target="label">$<%= params[:min_price] || 12 %> — $<%= params[:max_price] || 35 %></span>
+          </div>
+          <div class="relative h-6 flex items-center px-1">
+            <!-- Visual Track -->
+            <div class="w-full h-1.5 bg-surface-container rounded-full relative">
+              <div class="absolute h-full bg-primary rounded-full" data-dual-slider-target="track"></div>
+            </div>
+            
+            <!-- Min Slider -->
+            <input type="range" name="min_price" min="5" max="50" step="1" value="<%= params[:min_price] || 12 %>" 
+                   data-dual-slider-target="minInput" 
+                   data-action="input->dual-slider#update change->filter-form#submit"
+                   class="absolute w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:shadow-md cursor-pointer left-0 right-0">
+                   
+            <!-- Max Slider -->
+            <input type="range" name="max_price" min="5" max="50" step="1" value="<%= params[:max_price] || 35 %>" 
+                   data-dual-slider-target="maxInput" 
+                   data-action="input->dual-slider#update change->filter-form#submit"
+                   class="absolute w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:shadow-md cursor-pointer left-0 right-0">
+          </div>
+          <div class="flex justify-between mt-3 text-caption-xs text-on-surface-variant">
+            <span>$5</span>
+            <span>$50+</span>
+          </div>
+        </section>
+
+        <!-- Submit -->
+        <button type="submit" class="w-full bg-[#111C0D] text-white py-4 rounded-xl font-body-sm shadow-lg active:scale-95 transition-transform cursor-pointer" data-action="click->mobile-filter#close">
+          Apply Filters
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>

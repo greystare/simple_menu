@@ -1,5 +1,5 @@
 <!-- Search and Filters Section -->
-<section class="mb-section-gap md:mb-8 sticky top-16 z-40 bg-background/95 backdrop-blur py-4">
+<section class="mb-section-gap md:mb-8 sticky top-16 z-40 bg-background py-4">
   <%= form_with url: menus_path, method: :get, data: { turbo_action: "advance" } do |form| %>
     <div class="flex flex-col gap-4">
       <!-- Search Bar & Filters Button Row -->
@@ -11,7 +11,7 @@
         </div>
         
         <!-- Filters Button -->
-        <button type="button" class="flex-shrink-0 px-4 h-[48px] rounded-xl bg-surface text-primary border border-primary font-body-sm text-body-sm flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+        <button type="button" class="flex-shrink-0 px-4 h-[48px] rounded-xl bg-surface text-primary border border-primary font-body-sm text-body-sm flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm cursor-pointer md:hidden" data-action="click->mobile-filter#open">
           <span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span>
           <span class="hidden sm:block">Filters</span>
         </button>

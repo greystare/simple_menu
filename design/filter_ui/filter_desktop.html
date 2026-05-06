@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#bbcbba",
+                      "on-surface": "#151d16",
+                      "secondary-fixed": "#d9e7ce",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#bdcbb3",
+                      "on-surface-variant": "#3c4a3d",
+                      "on-error-container": "#93000a",
+                      "background": "#f3fcf0",
+                      "surface-container-high": "#e2ebdf",
+                      "tertiary": "#895023",
+                      "on-secondary-container": "#5b6854",
+                      "on-primary-fixed-variant": "#005225",
+                      "inverse-surface": "#2a322b",
+                      "inverse-on-surface": "#eaf3e7",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed-variant": "#6c3a0d",
+                      "secondary": "#55624f",
+                      "primary-fixed-dim": "#3ce27b",
+                      "on-primary-container": "#005e2c",
+                      "on-tertiary-fixed": "#301400",
+                      "on-tertiary-container": "#794417",
+                      "surface-container": "#e7f0e4",
+                      "surface-tint": "#006d34",
+                      "on-secondary-fixed": "#131e0f",
+                      "on-primary-fixed": "#00210b",
+                      "surface-container-low": "#edf6ea",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#d9e7ce",
+                      "on-primary": "#ffffff",
+                      "on-background": "#151d16",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#dce5d9",
+                      "surface": "#f3fcf0",
+                      "primary": "#006d34",
+                      "tertiary-fixed": "#ffdcc5",
+                      "tertiary-container": "#ffb47e",
+                      "primary-fixed": "#62ff95",
+                      "surface-bright": "#f3fcf0",
+                      "inverse-primary": "#3ce27b",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "surface-dim": "#d3ddd1",
+                      "surface-variant": "#dce5d9",
+                      "outline": "#6c7b6c",
+                      "on-secondary-fixed-variant": "#3e4a38",
+                      "primary-container": "#39e079"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "430px",
+                      "edge-margin": "1rem",
+                      "touch-target": "3rem",
+                      "section-gap": "1.5rem",
+                      "item-gap": "0.75rem"
+              },
+              "fontFamily": {
+                      "tag-uppercase": ["Plus Jakarta Sans"],
+                      "caption-xs": ["Plus Jakarta Sans"],
+                      "body-sm": ["Plus Jakarta Sans"],
+                      "display-bold": ["Plus Jakarta Sans"],
+                      "body-base": ["Plus Jakarta Sans"],
+                      "title-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "tag-uppercase": ["10px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "caption-xs": ["0.75rem", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "body-sm": ["0.875rem", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "display-bold": ["1.25rem", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                      "body-base": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "title-md": ["1.125rem", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #006d34;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-base text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-4 h-16 bg-[#F6F8F7]/80 dark:bg-slate-950/80 backdrop-blur-md z-50 border-b border-[#F1F5F9] dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform hover:opacity-80">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-semibold tracking-tight text-xl font-bold text-[#111C0D] dark:text-white tracking-tight">Verdant Kitchen</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="active:scale-95 transition-transform hover:opacity-80">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">search</span>
+</button>
+</div>
+</header>
+<!-- Desktop Main Layout -->
+<main class="pt-20 pb-24 md:pb-12 px-4 max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Desktop Sidebar / Filter Section -->
+<aside class="hidden md:flex md:col-span-3 flex-col gap-8 sticky top-24 h-fit">
+<section class="bg-white p-6 rounded-xl shadow-sm border border-[#F1F5F9]">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-display-bold text-display-bold text-on-surface">Filters</h2>
+<button class="font-tag-uppercase text-tag-uppercase text-primary hover:underline uppercase">Clear all</button>
+</div>
+<!-- Sort By -->
+<div class="mb-8">
+<h3 class="font-title-md text-title-md mb-4 text-on-surface-variant">Sort By</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 text-primary focus:ring-primary border-outline rounded-full" name="sort" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">Most Popular</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline rounded-full" name="sort" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">Newest First</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 text-primary focus:ring-primary border-outline rounded-full" name="sort" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">Preparation Time</span>
+</label>
+</div>
+</div>
+<!-- Dietary Preferences -->
+<div class="mb-8">
+<h3 class="font-title-md text-title-md mb-4 text-on-surface-variant">Dietary</h3>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 border-2 border-outline rounded flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[16px] hidden">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Vegan</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 border-2 border-primary bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Gluten-Free</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 border-2 border-outline rounded flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[16px] hidden">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Nut-Free</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-5 h-5 border-2 border-outline rounded flex items-center justify-center group-hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[16px] hidden">check</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">Organic</span>
+</label>
+</div>
+</div>
+<!-- Price Range (Dual Slider) -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-md text-title-md text-on-surface-variant">Price Range</h3>
+<span class="text-primary font-body-sm text-body-sm">$12 — $35</span>
+</div>
+<div class="relative h-6 flex items-center px-1">
+<div class="w-full h-1.5 bg-surface-container rounded-full relative">
+<div class="absolute left-1/4 right-1/4 h-full bg-primary/40"></div>
+<!-- Custom Track Visualization -->
+<div class="absolute left-[20%] right-[35%] h-full bg-primary rounded-full"></div>
+<!-- Handles -->
+<div class="absolute left-[20%] -translate-x-1/2 -top-2 w-5 h-5 bg-white border-2 border-primary rounded-full shadow-sm cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="absolute right-[35%] translate-x-1/2 -top-2 w-5 h-5 bg-white border-2 border-primary rounded-full shadow-sm cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3 font-caption-xs text-caption-xs text-on-surface-variant">
+<span>$5</span>
+<span>$50+</span>
+</div>
+</div>
+</section>
+</aside>
+<!-- Menu Browse Content -->
+<div class="md:col-span-9 flex flex-col gap-6">
+<!-- Mobile Filter Toggle -->
+<div class="md:hidden flex items-center justify-between bg-white p-4 rounded-xl border border-[#F1F5F9] shadow-sm mb-2">
+<span class="font-body-sm text-body-sm text-on-surface">Showing 12 options</span>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                    Filter
+                </button>
+</div>
+<!-- Results Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Item Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden border border-[#F1F5F9] shadow-sm flex h-32 hover:shadow-md transition-shadow">
+<div class="w-32 flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A beautifully plated seasonal vegetable tart" src="https://lh3.googleusercontent.com/aida/ADBb0uigC1p7Ddbh6MEFMvxx0drIetb1We4JcIG5KkTgQZSPl3sqP3G5sqYtouV280kf4bApM_wdf5l4w1MSjcAo6NuNSMPHgR0TtF5jjSUt6LT5TzbtZhtOyYa0hO-bBYFvx-cwyzqqot2NsHqdaM7YDe4Mf0kpLWwNQURXPfAIh6RkHr26Dj-ckR-nf2124ym406theaHdV9bGJ8oQ1BERkGhGog7yDrwqbVZeAnDM-Cio2xGR_QKgzbEUWEJT"/>
+</div>
+<div class="flex flex-col justify-between p-4 flex-grow relative">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-on-surface">Verdant Harvest Bowl</h3>
+<span class="font-body-sm text-primary">$16</span>
+</div>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant line-clamp-2 mt-1">Kale, roasted chickpeas, organic quinoa, and lemon-tahini dressing.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Vegan</span>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">GF</span>
+</div>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden border border-[#F1F5F9] shadow-sm flex h-32 hover:shadow-md transition-shadow">
+<div class="w-32 flex-shrink-0">
+<div class="w-full h-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">restaurant</span>
+</div>
+</div>
+<div class="flex flex-col justify-between p-4 flex-grow relative">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-on-surface">Truffle Mushroom Risotto</h3>
+<span class="font-body-sm text-primary">$22</span>
+</div>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant line-clamp-2 mt-1">Creamy arborio rice with wild foraged mushrooms and truffle oil.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Organic</span>
+</div>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="bg-white rounded-xl overflow-hidden border border-[#F1F5F9] shadow-sm flex h-32 hover:shadow-md transition-shadow">
+<div class="w-32 flex-shrink-0">
+<div class="w-full h-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">local_cafe</span>
+</div>
+</div>
+<div class="flex flex-col justify-between p-4 flex-grow relative">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-on-surface">Matcha Chia Pudding</h3>
+<span class="font-body-sm text-primary">$9</span>
+</div>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant line-clamp-2 mt-1">Ceremonial grade matcha, organic chia seeds, and almond milk.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Vegan</span>
+<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">GF</span>
+</div>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="bg-white rounded-xl overflow-hidden border border-[#F1F5F9] shadow-sm flex h-32 hover:shadow-md transition-shadow">
+<div class="w-32 flex-shrink-0">
+<div class="w-full h-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">bakery_dining</span>
+</div>
+</div>
+<div class="flex flex-col justify-between p-4 flex-grow relative">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-md text-title-md text-on-surface">Artisan Sourdough</h3>
+<span class="font-body-sm text-primary">$7</span>
+</div>
+<p class="font-caption-xs text-caption-xs text-on-surface-variant line-clamp-2 mt-1">Slow-fermented bread served with sea salt and herbal butter.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Vegan</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Filter Overlay -->
+<div class="md:hidden fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm flex flex-col justify-end pointer-events-none opacity-0 translate-y-full transition-all">
+<div class="bg-white rounded-t-3xl p-6 w-full max-h-[85vh] overflow-y-auto pointer-events-auto shadow-2xl">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-6"></div>
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-display-bold text-display-bold text-2xl text-on-surface">Filters</h2>
+<button class="p-2 rounded-full bg-surface-container">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-8 pb-10">
+<section>
+<h3 class="font-title-md text-title-md mb-4 text-on-surface">Sort By</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline-variant">
+<span class="font-body-sm text-on-surface">Most Popular</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline-variant">
+<span class="font-body-sm text-on-surface">Newest First</span>
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline-variant">
+<span class="font-body-sm text-on-surface">Preparation Time</span>
+<span class="material-symbols-outlined text-outline">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+<section>
+<h3 class="font-title-md text-title-md mb-4 text-on-surface">Dietary</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-5 py-2.5 rounded-full border-2 border-primary bg-primary text-white font-body-sm">Vegan</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm">Gluten-Free</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm">Nut-Free</button>
+<button class="px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body-sm">Organic</button>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-md text-title-md text-on-surface">Price Range</h3>
+<span class="text-primary font-body-sm">$12 — $35</span>
+</div>
+<div class="relative h-6 flex items-center px-1">
+<div class="w-full h-1.5 bg-surface-container rounded-full relative">
+<div class="absolute left-[20%] right-[35%] h-full bg-primary rounded-full"></div>
+<div class="absolute left-[20%] -translate-x-1/2 -top-2.5 w-6 h-6 bg-white border-2 border-primary rounded-full shadow-sm"></div>
+<div class="absolute right-[35%] translate-x-1/2 -top-2.5 w-6 h-6 bg-white border-2 border-primary rounded-full shadow-sm"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3 text-caption-xs text-on-surface-variant">
+<span>$5</span>
+<span>$50+</span>
+</div>
+</section>
+<button class="w-full bg-[#111C0D] text-white py-4 rounded-xl font-body-sm shadow-lg active:scale-95 transition-transform">
+                    Apply Filters
+                </button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe md:hidden bg-white dark:bg-slate-900 border-t border-[#F1F5F9] dark:border-slate-800 shadow-2xl z-50">
+<a class="flex flex-col items-center justify-center text-[#111C0D] dark:text-[#39E079] font-bold active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">About</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-medium">Find Us</span>
+</a>
+</nav>
+<!-- Footer (Desktop) -->
+<footer class="hidden md:flex flex-col items-center py-12 px-8 gap-6 w-full bg-[#F6F8F7] dark:bg-slate-950 mt-auto border-t border-[#F1F5F9] dark:border-slate-800">
+<div class="text-lg font-black text-[#111C0D] dark:text-white">Verdant Kitchen</div>
+<div class="flex gap-8">
+<a class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#39E079] transition-colors" href="#">Our Story</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#39E079] transition-colors" href="#">Nutrition</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#39E079] transition-colors" href="#">Sustainability</a>
+<a class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400 hover:text-[#39E079] transition-colors" href="#">Privacy</a>
+</div>
+<p class="font-['Plus_Jakarta_Sans'] text-sm text-slate-500 dark:text-slate-400">© 2024 Verdant Kitchen. Conscious Dining.</p>
+</footer>
+</body></html>

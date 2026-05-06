@@ -1,43 +1,51 @@
 <!-- header bar -->
-<header class="fixed top-0 left-0 w-full flex justify-center items-center px-4 h-16 bg-[#F6F8F7]/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm border-b border-[#F1F5F9] dark:border-slate-800 z-50">
+<header class="fixed top-0 left-0 w-full flex justify-center items-center px-4 h-16 bg-[#F6F8F7] dark:bg-slate-950 shadow-sm border-b border-[#F1F5F9] dark:border-slate-800 z-50">
   <div class="text-xl font-bold text-[#111C0D] dark:text-white tracking-tight font-display-bold text-display-bold">
     <%= @menu&.name || "Verdant Kitchen" %>
   </div>
 </header>
 
 <!-- Main Content Canvas -->
-<main class="flex-grow w-full max-w-7xl mx-auto px-edge-margin md:px-8 py-section-gap">
-  <%= render "filters" %>
+<main class="flex-grow w-full max-w-7xl mx-auto px-edge-margin md:px-8 pb-section-gap pt-6 grid grid-cols-1 md:grid-cols-12 gap-8 relative" data-controller="mobile-filter">
+  
+  <!-- Desktop Sidebar / Filter Section -->
+  <aside class="hidden md:flex md:col-span-3 flex-col gap-8 sticky top-24 h-fit z-30 pt-[14px]">
+    <%= render "filters_desktop" %>
+  </aside>
 
-  <!-- Menu Grid -->
-  <%= turbo_frame_tag "menu_items" do %>
-    <% if @grouped_items.empty? %>
-      <div class="text-center py-10 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container">
-        <p class="text-on-surface-variant">No items found.</p>
-      </div>
-    <% else %>
-      <% @grouped_items.each do |category, items| %>
-        <div class="mb-8">
-          <% if params[:category].blank? && params[:query].blank? %>
-            <h2 class="font-display-bold text-display-bold text-on-surface mb-4">
-              <%= category.name %>
-            </h2>
-          <% end %>
-          
-          <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <% items.each do |item| %>
-              <%= render "item_card", item: item %>
-            <% end %>
-          </section>
+  <!-- Menu Browse Content -->
+  <div class="md:col-span-9 flex flex-col">
+    <%= render "filters" %>
+
+    <!-- Menu Grid -->
+    <%= turbo_frame_tag "menu_items" do %>
+      <% if @grouped_items.empty? %>
+        <div class="text-center py-10 bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container">
+          <p class="text-on-surface-variant">No items found.</p>
         </div>
+      <% else %>
+        <% @grouped_items.each do |category, items| %>
+          <div class="mb-8">
+            <% if params[:category].blank? && params[:query].blank? %>
+              <h2 class="font-display-bold text-display-bold text-on-surface mb-4">
+                <%= category.name %>
+              </h2>
+            <% end %>
+            
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <% items.each do |item| %>
+                <%= render "item_card", item: item %>
+              <% end %>
+            </section>
+          </div>
+        <% end %>
       <% end %>
     <% end %>
-  <% end %>
+  </div>
+
+  <!-- Mobile Filter Overlay -->
+  <%= render "filters_mobile" %>
 </main>
 
 <!-- Footer -->
-<footer class="hidden md:flex flex-col items-center py-12 px-8 gap-6 w-full mt-auto bg-surface-container-low border-t border-surface-container font-['Plus_Jakarta_Sans'] text-sm">
-  <div class="text-on-surface-variant text-xs">
-    © <%= Time.current.year %> <%= @menu&.name || "Verdant Kitchen" %>
-  </div>
-</footer>
+<%= render "footer" %>

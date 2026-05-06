@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#bbcbba",
+                    "on-surface": "#151d16",
+                    "secondary-fixed": "#d9e7ce",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#bdcbb3",
+                    "on-surface-variant": "#3c4a3d",
+                    "on-error-container": "#93000a",
+                    "background": "#f3fcf0",
+                    "surface-container-high": "#e2ebdf",
+                    "tertiary": "#895023",
+                    "on-secondary-container": "#5b6854",
+                    "on-primary-fixed-variant": "#005225",
+                    "inverse-surface": "#2a322b",
+                    "inverse-on-surface": "#eaf3e7",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6c3a0d",
+                    "secondary": "#55624f",
+                    "primary-fixed-dim": "#3ce27b",
+                    "on-primary-container": "#005e2c",
+                    "on-tertiary-fixed": "#301400",
+                    "on-tertiary-container": "#794417",
+                    "surface-container": "#e7f0e4",
+                    "surface-tint": "#006d34",
+                    "on-secondary-fixed": "#131e0f",
+                    "on-primary-fixed": "#00210b",
+                    "surface-container-low": "#edf6ea",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#d9e7ce",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151d16",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#dce5d9",
+                    "surface": "#f3fcf0",
+                    "primary": "#006d34",
+                    "tertiary-fixed": "#ffdcc5",
+                    "tertiary-container": "#ffb47e",
+                    "primary-fixed": "#62ff95",
+                    "surface-bright": "#f3fcf0",
+                    "inverse-primary": "#3ce27b",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "surface-dim": "#d3ddd1",
+                    "surface-variant": "#dce5d9",
+                    "outline": "#6c7b6c",
+                    "on-secondary-fixed-variant": "#3e4a38",
+                    "primary-container": "#39e079"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "430px",
+                    "edge-margin": "1rem",
+                    "touch-target": "3rem",
+                    "section-gap": "1.5rem",
+                    "item-gap": "0.75rem"
+            },
+            "fontFamily": {
+                    "tag-uppercase": ["Plus Jakarta Sans"],
+                    "caption-xs": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "display-bold": ["Plus Jakarta Sans"],
+                    "body-base": ["Plus Jakarta Sans"],
+                    "title-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "tag-uppercase": ["10px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "caption-xs": ["0.75rem", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-sm": ["0.875rem", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-bold": ["1.25rem", {"lineHeight": "1.2", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                    "body-base": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "title-md": ["1.125rem", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F6F8F7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .bottom-sheet-shadow {
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.08);
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #39E079;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="flex justify-center items-start min-h-screen">
+<!-- Mobile Container Simulation -->
+<div class="relative w-full max-w-container-max min-h-screen bg-background overflow-hidden flex flex-col">
+<!-- Background Content (Simulating Screen 14) -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-4 h-16 bg-[#F6F8F7]/80 backdrop-blur-md z-10 border-b border-[#F1F5F9]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-600">menu</span>
+<span class="text-xl font-bold text-[#111C0D] tracking-tight font-display-bold">Verdant Kitchen</span>
+</div>
+<span class="material-symbols-outlined text-slate-600">search</span>
+</header>
+<main class="pt-20 px-4 flex-grow">
+<div class="flex flex-col gap-6">
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden shadow-sm border border-[#F1F5F9]">
+<img class="w-full h-full object-cover" data-alt="A lush and vibrant close-up photograph of a fresh harvest bowl featuring bright green edamame, julienned carrots, and deep purple cabbage. The lighting is soft and natural, emphasizing the organic textures of the vegetables against a clean, minimalist ceramic background. The color palette focuses on vivid greens and earthy tones to convey a sense of health and conscious dining vitality." src="https://lh3.googleusercontent.com/aida/ADBb0ujaXbnIyoda4d2OmEcVGdbVJUq8sdmmTsg5QkmuX2ZTjG3gtqwoktEVFqYdSs1DS1_Vt4GUxEXbdiJOPlCULRf2WAAxaoI1P6ssUbNUgyqxkf2PNGp150sp82ha4n0TdXeAGHM0rcRQl1HjORROUsiQja2SdzfcYJLF0seToSSv5c2EXFi49cNzDaDHXbq4Uxy0u7RxyD3boIeJFFBYbRQO4f2FuWPpxa7GzpVRym8vlhQK00KOoWWcSy1w"/>
+</div>
+<div class="space-y-4">
+<h2 class="font-display-bold text-display-bold text-on-surface">Seasonal Selection</h2>
+<div class="grid grid-cols-1 gap-item-gap">
+<div class="bg-white p-4 rounded-xl flex items-center gap-4 shadow-sm border border-[#F1F5F9]">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-angle, bright studio shot of a gourmet vegan avocado toast garnished with microgreens and edible flowers. The composition is clean and minimalist, set against a pristine white marble surface that reflects soft, ambient light. The image captures the essence of modern urban dining with a premium, approachable atmosphere and a focus on high-quality ingredients." src="https://lh3.googleusercontent.com/aida/ADBb0uigC1p7Ddbh6MEFMvxx0drIetb1We4JcIG5KkTgQZSPl3sqP3G5sqYtouV280kf4bApM_wdf5l4w1MSjcAo6NuNSMPHgR0TtF5jjSUt6LT5TzbtZhtOyYa0hO-bBYFvx-cwyzqqot2NsHqdaM7YDe4Mf0kpLWwNQURXPfAIh6RkHr26Dj-ckR-nf2124ym406theaHdV9bGJ8oQ1BERkGhGog7yDrwqbVZeAnDM-Cio2xGR_QKgzbEUWEJT"/>
+</div>
+<div class="flex-grow">
+<p class="font-title-md text-title-md text-on-surface">Avocado Glow Toast</p>
+<p class="text-caption-xs font-caption-xs text-on-surface-variant">Sourdough, lemon zest, chili</p>
+</div>
+<div class="bg-primary-container p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-primary-container text-sm">add</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay / Scrim -->
+<div class="absolute inset-0 bg-black/30 z-40"></div>
+<!-- Filter Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full bg-white rounded-t-[32px] z-50 bottom-sheet-shadow flex flex-col">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center py-4">
+<div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+</div>
+<!-- Content Header -->
+<div class="px-6 flex justify-between items-center mb-6">
+<h1 class="font-display-bold text-display-bold text-[#111C0D]">Filters</h1>
+<button class="text-primary font-body-sm text-body-sm hover:opacity-80 transition-opacity">Clear All</button>
+</div>
+<div class="px-6 pb-24 overflow-y-auto max-h-[70vh]">
+<!-- Dietary Preferences Section -->
+<div class="mb-section-gap">
+<h3 class="font-title-md text-title-md text-on-surface mb-4">Dietary Preferences</h3>
+<div class="flex flex-wrap gap-2">
+<!-- Pill-shaped tags -->
+<div class="px-5 py-3 rounded-full bg-primary text-white font-body-sm text-body-sm flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                            Vegan
+                        </div>
+<div class="px-5 py-3 rounded-full border border-[#F1F5F9] bg-white text-on-surface-variant font-body-sm text-body-sm hover:bg-slate-50 transition-colors">
+                            Gluten-Free
+                        </div>
+<div class="px-5 py-3 rounded-full border border-[#F1F5F9] bg-white text-on-surface-variant font-body-sm text-body-sm hover:bg-slate-50 transition-colors">
+                            Keto
+                        </div>
+<div class="px-5 py-3 rounded-full border border-[#F1F5F9] bg-white text-on-surface-variant font-body-sm text-body-sm hover:bg-slate-50 transition-colors">
+                            Nut-Free
+                        </div>
+<div class="px-5 py-3 rounded-full border border-[#F1F5F9] bg-white text-on-surface-variant font-body-sm text-body-sm hover:bg-slate-50 transition-colors">
+                            Dairy-Free
+                        </div>
+</div>
+</div>
+<!-- Price Range Section -->
+<div class="mb-section-gap">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-title-md text-title-md text-on-surface">Price Range</h3>
+<span class="text-primary font-body-sm text-body-sm">$12 — $35</span>
+</div>
+<div class="relative h-10 flex items-center px-2">
+<div class="w-full h-1 bg-slate-100 rounded-full relative">
+<div class="absolute left-1/4 right-1/4 h-full bg-primary-container"></div>
+<input class="absolute inset-0 w-full opacity-0 cursor-pointer custom-range" max="100" min="0" type="range" value="25"/>
+<input class="absolute inset-0 w-full opacity-0 cursor-pointer custom-range" max="100" min="0" type="range" value="75"/>
+<!-- Custom Thumb Indicators -->
+<div class="absolute left-1/4 -translate-x-1/2 -top-2 w-5 h-5 bg-white border-2 border-primary rounded-full shadow-sm"></div>
+<div class="absolute left-3/4 -translate-x-1/2 -top-2 w-5 h-5 bg-white border-2 border-primary rounded-full shadow-sm"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-caption-xs font-caption-xs text-slate-400">$5</span>
+<span class="text-caption-xs font-caption-xs text-slate-400">$50+</span>
+</div>
+</div>
+<!-- Sort By Section -->
+<div class="mb-section-gap">
+<h3 class="font-title-md text-title-md text-on-surface mb-4">Sort By</h3>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low border border-[#F1F5F9]">
+<span class="font-body-sm text-body-sm text-on-surface">Most Popular</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white border border-[#F1F5F9]">
+<span class="font-body-sm text-body-sm text-on-surface">Newest First</span>
+<span class="material-symbols-outlined text-slate-300">radio_button_unchecked</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white border border-[#F1F5F9]">
+<span class="font-body-sm text-body-sm text-on-surface">Preparation Time</span>
+<span class="material-symbols-outlined text-slate-300">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky CTA Button -->
+<div class="absolute bottom-0 left-0 w-full p-6 bg-white/80 backdrop-blur-md border-t border-[#F1F5F9]">
+<button class="w-full bg-[#39E079] text-[#111C0D] font-display-bold text-display-bold py-4 rounded-full shadow-xl active:scale-95 transition-transform">
+                    Show Items
+                </button>
+</div>
+</div>
+<!-- Hidden Bottom Nav for Layout Reference -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe md:hidden bg-white border-t border-[#F1F5F9] opacity-20 pointer-events-none">
+<div class="flex flex-col items-center justify-center text-[#111C0D] font-bold">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-medium font-['Plus_Jakarta_Sans']">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">info</span>
+<span class="text-[10px] font-medium font-['Plus_Jakarta_Sans']">About</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">location_on</span>
+<span class="text-[10px] font-medium font-['Plus_Jakarta_Sans']">Find Us</span>
+</div>
+</nav>
+</div>
+</body></html>
